@@ -63,7 +63,7 @@ DisableKubeletCloudCredentialProviders=true|false (BETA - default=true)
 DisableNodeKubeProxyVersion=true|false (ALPHA - default=false)
 DynamicResourceAllocation=true|false (ALPHA - default=false)
 ElasticIndexedJob=true|false (BETA - default=true)
-EventedPLEG=true|false (BETA - default=false)
+EventedPLEG=true|false (ALPHA - default=false)
 GracefulNodeShutdown=true|false (BETA - default=true)
 GracefulNodeShutdownBasedOnPodPriority=true|false (BETA - default=true)
 HPAContainerMetrics=true|false (BETA - default=true)
@@ -125,6 +125,7 @@ RuntimeClassInImageCriApi=true|false (ALPHA - default=false)
 SELinuxMountReadWriteOncePod=true|false (BETA - default=true)
 SchedulerQueueingHints=true|false (BETA - default=false)
 SecurityContextDeny=true|false (ALPHA - default=false)
+SeparateCacheWatchRPC=true|false (BETA - default=true)
 SeparateTaintEvictionController=true|false (BETA - default=true)
 ServiceAccountTokenJTI=true|false (ALPHA - default=false)
 ServiceAccountTokenNodeBinding=true|false (ALPHA - default=false)
@@ -162,7 +163,7 @@ ZeroLimitedNominalConcurrencyShares=true|false (BETA - default=false)
 	help for onex-miner-controller
 
 .PP
-\fB--kubeconfig\fP="/home/colin/.onex/config"
+\fB--kubeconfig\fP="/opt/onex/etc/config"
 	Path to kubeconfig file with authorization and master location information.
 
 .PP

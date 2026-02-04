@@ -102,7 +102,7 @@ onex::golang::verify_go_version() {
     export GOTOOLCHAIN='local'
   else
     # otherwise, we want to ensure the go version matches GO_VERSION
-    GOTOOLCHAIN="go${GO_VERSION}"
+    GOTOOLCHAIN="${GO_VERSION}"
     export GOTOOLCHAIN
     # if go is either not installed or too old to respect GOTOOLCHAIN then use gimme
     if ! (command -v go >/dev/null && [ "$(go version | cut -d' ' -f3)" = "${GOTOOLCHAIN}" ]); then

@@ -30,8 +30,8 @@ spec:
       containers:
       # 指定了容器的名称为mariadb
       - name: mariadb
-        # 指定了要使用的镜像为mariadb:11.2.2
-        image: mariadb:11.2.2
+        # 指定了要使用的镜像为mariadb:11.4
+        image: mariadb:11.4
         # 指定了容器需要暴露的端口
         ports:
         - containerPort: 3306

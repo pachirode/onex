@@ -50,6 +50,8 @@ onex::mongo::pre_install()
   # 添加 MongoDB APT 源
   echo ${LINUX_PASSWORD} | sudo -S echo "deb [arch=amd64,arm64] https://repo.mongodb.org/apt/debian $(lsb_release -cs)/mongodb-org/7.0 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
 
+  echo ${LINUX_PASSWORD} | sudo -S apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 160D26BB1785BA38
+
   # 安装libssl1.1，否则安装 mongo 时会报以下错误：
   # mongodb-org-mongos : Depends: libssl1.1 (>= 1.1.1) but it is not installable
   wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2_amd64.deb -P /tmp/

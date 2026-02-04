@@ -27,7 +27,7 @@ onex::mariadb::docker::install()
     -v ${ONEX_THIRDPARTY_INSTALL_DIR}/mariadb:/var/lib/mysql \
     -p ${ONEX_ACCESS_HOST}:${ONEX_MYSQL_PORT}:3306 \
     -e MYSQL_ROOT_PASSWORD=${ONEX_PASSWORD} \
-    mariadb:11.2.2
+    mariadb:11.4
 
   echo "Sleeping to wait for all onex-mariadb container to complete startup ..."
   sleep 10
@@ -55,8 +55,8 @@ onex::mariadb::sbs::install()
   # 从指定的 URL中获取 MariaDB 的发布密钥。这个密钥用于验证 MariaDB
   # 软件包的签名，确保软件包在下载和安装过程中的完整性和安全性
   echo ${LINUX_PASSWORD} | sudo -S apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
-  # 配置 MariaDB 11.2.2 apt 源（docker install 和 sbs install 版本都要保持一致）
-  echo ${LINUX_PASSWORD} | sudo -S echo "deb [arch=amd64,arm64] https://mirrors.aliyun.com/mariadb/repo/11.2.2/debian/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mariadb-11.2.2.list
+  # 配置 MariaDB 11.4 apt 源（docker install 和 sbs install 版本都要保持一致）
+  echo ${LINUX_PASSWORD} | sudo -S echo "deb [arch=amd64,arm64] https://mirrors.aliyun.com/mariadb/repo/11.4/debian/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/mariadb-11.4.list
 
   # 注意：一定要执行 `apt update`，否则可能安装的还是旧的软件包
   onex::util::sudo "apt update"
@@ -96,7 +96,7 @@ onex::mariadb::sbs::uninstall()
   onex::util::sudo "rm -rvf /var/lib/mysql"
   onex::util::sudo "rm -rvf /etc/mysql"
   onex::util::sudo "rm -rvf /usr/share/keyrings/mariadb.gpg"
-  onex::util::sudo "rm -vf /etc/apt/sources.list.d/mariadb-11.2.2.list"
+  onex::util::sudo "rm -vf /etc/apt/sources.list.d/mariadb-11.4.list"
   onex::log::info "uninstall mariadb successfully"
 }
 
